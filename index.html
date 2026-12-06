@@ -1,46 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Last Word</title>
-<meta name="description" content="Last Word">
-<meta property="og:title" content="Last Word">
+<meta name="description" content="Last Word is a creative and production studio for live events, from the first idea to the day of the show.">
+<meta name="theme-color" content="#0d2a1b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="Last Word">
-<meta name="theme-color" content="#2A2C25">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200'%3E%3Crect x='-40' y='0' width='200' height='200' fill='%232A2C25'/%3E%3Cg transform='rotate(18 60 100)'%3E%3Ccircle cx='60' cy='14' r='8' fill='none' stroke='%23F4F1EA' stroke-width='9'/%3E%3Cline x1='60' y1='22' x2='60' y2='190' stroke='%23F4F1EA' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='60' cy='112' r='30' fill='%23F4F1EA'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&display=swap">
-<style>
-  *,*::before,*::after{box-sizing:border-box}
-  html,body{margin:0;height:100%}
-  body{
-    background:#2A2C25;
-    color:#F4F1EA;
-    -webkit-font-smoothing:antialiased;
-    display:grid;
-    place-items:center;
-    min-height:100vh;
-    min-height:100svh;
-  }
-  h1{
-    margin:0;
-    padding:0 24px;
-    font-family:"Gilda Display",Georgia,"Times New Roman",serif;
-    font-weight:400;
-    font-size:clamp(40px,7vw,96px);
-    line-height:1;
-    letter-spacing:-.01em;
-    white-space:nowrap;
-    opacity:0;
-    animation:in 1.6s ease .2s forwards;
-  }
-  @keyframes in{to{opacity:1}}
-  @media (prefers-reduced-motion: reduce){h1{animation:none;opacity:1}}
-</style>
+<meta property="og:title" content="Last Word">
+<meta property="og:description" content="Live experiences &amp; creative.">
+<meta property="og:url" content="https://lastword.nyc/">
+<meta property="og:image" content="https://lastword.nyc/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/gilda-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>Last Word</h1>
+<canvas class="drape" id="drape" aria-hidden="true"></canvas>
+<main class="page">
+  <section class="open">
+    <div class="wrap">
+      <p class="open__line">Live experiences &amp; creative.</p>
+      <h1 class="mark"><span>Last</span> <span>Word</span></h1>
+    </div>
+  </section>
+
+  <section class="statement">
+    <div class="wrap">
+      <p>Last Word is a creative and production studio for live events, from the first idea to the day of the show.</p>
+    </div>
+  </section>
+
+  <section class="work" aria-label="What we do">
+    <div class="wrap">
+      <div class="work__item">
+        <h2>Creative direction</h2>
+        <p>The idea, the look and the story of the event.</p>
+      </div>
+      <div class="work__item">
+        <h2>Show design</h2>
+        <p>Stage, set and how the room is used.</p>
+      </div>
+      <div class="work__item">
+        <h2>Lighting and video</h2>
+        <p>Rigs, programming and content, from a ballroom to a stadium.</p>
+      </div>
+      <div class="work__item">
+        <h2>Production</h2>
+        <p>Budgets, crews, schedules and the run of show.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scale">
+    <div class="wrap">
+      <h2>Rooms of every size, from a small gathering to a stadium crowd of <span class="keep">55,000.</span></h2>
+      <p>Concerts, tours, conferences, brand launches.</p>
+    </div>
+  </section>
+
+  <footer class="close">
+    <div class="wrap">
+      <p class="close__name">Last Word</p>
+      <p class="close__year">2026</p>
+    </div>
+  </footer>
+
+</main>
+<script src="drape.js"></script>
 </body>
 </html>

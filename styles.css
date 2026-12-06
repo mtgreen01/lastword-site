@@ -1,0 +1,84 @@
+
+@font-face { font-family: "Gilda Display"; src: url("fonts/gilda-display-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Jost"; src: url("fonts/jost-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  /* velour: dark face on, the pile catching light where a fold turns away */
+  --color-velvet: oklch(29% 0.066 160);
+  --color-velvet-deep: oklch(21% 0.05 162);
+  --color-velvet-edge: oklch(38% 0.07 156);
+  --color-dye: oklch(97% 0.024 92);
+  --color-dye-2: oklch(90% 0.03 96);
+
+  --text-mark: calc((100vw - 2 * var(--gutter)) / 4.7);
+  --text-statement: clamp(1.875rem, 3.2vw + 0.75rem, 4.25rem);
+  --text-head: clamp(2.5rem, 4.2vw + 1rem, 5.5rem);
+  --text-line: clamp(1.25rem, 1.2vw + 0.875rem, 1.875rem);
+}
+
+body { color: var(--color-dye); font-weight: 420; }
+
+/* one velour drape, hung straight behind the page. Fallback pleats in CSS until the drape is drawn. */
+html { background-color: var(--color-velvet); }
+.page { position: relative; z-index: 1; }
+.drape { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
+html:not(.drawn) body {
+  /* three pleat rhythms that never line up, so the fallback doesn't read as a pattern */
+  background:
+    repeating-linear-gradient(90deg, transparent 0 41px, oklch(21% 0.05 162 / 0.45) 73px, transparent 109px) fixed,
+    repeating-linear-gradient(90deg, transparent 0 23px, oklch(38% 0.07 156 / 0.35) 58px, transparent 97px) fixed,
+    repeating-linear-gradient(90deg, var(--color-velvet-deep) 0 12px, var(--color-velvet) 46px, var(--color-velvet-edge) 88px, var(--color-velvet) 131px, var(--color-velvet-deep) 173px) fixed;
+}
+
+.wrap {
+  width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter);
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns);
+}
+section, .close { position: relative; z-index: 1; }
+
+/* the name, edge to edge at the foot of the first screen */
+.open { min-height: 100svh; display: grid; }
+.open .wrap { max-width: none; align-content: space-between; padding-block: var(--space-xl) var(--space-2xl); }
+.open__line { grid-column: 1 / -1; font-size: var(--text-lead); color: var(--color-dye-2); }
+.mark {
+  grid-column: 1 / -1; font-size: var(--text-mark); line-height: 0.92; font-weight: 400;
+  letter-spacing: var(--tracking-display); white-space: nowrap; color: var(--color-dye);
+}
+
+.statement .wrap { padding-block: var(--section-gap-l); }
+.statement p {
+  grid-column: 1 / span 8; font-family: var(--font-display); font-size: var(--text-statement);
+  line-height: 1.12; max-width: 21ch; color: var(--color-dye);
+}
+
+.work .wrap { padding-block: var(--section-gap-s) var(--section-gap-l); row-gap: var(--space-3xl); }
+.work__item { grid-column: 1 / span 7; }
+.work__item:nth-child(even) { grid-column: 6 / span 7; }
+.work h2 { font-size: var(--text-head); line-height: 1.02; font-weight: 400; color: var(--color-dye); margin-bottom: var(--space-md); }
+.work p { font-size: var(--text-line); line-height: 1.3; max-width: 26ch; color: var(--color-dye-2); }
+
+.scale .wrap { padding-block: var(--section-gap-s) var(--section-gap-l); row-gap: var(--space-xl); }
+.scale h2 { grid-column: 1 / span 10; font-size: var(--text-head); line-height: 1.04; font-weight: 400; max-width: 17ch; color: var(--color-dye); }
+.scale p { grid-column: 1 / span 7; font-size: var(--text-lead); max-width: 40ch; color: var(--color-dye-2); }
+
+.close .wrap { padding-block: var(--section-gap) var(--space-2xl); align-items: end; row-gap: var(--space-lg); }
+.close__name { grid-column: 1 / span 8; font-family: var(--font-display); font-size: var(--text-head); line-height: 1; color: var(--color-dye); }
+.close__year { grid-column: 9 / -1; justify-self: end; font-size: var(--text-lead); color: var(--color-dye-2); font-variant-numeric: tabular-nums; }
+
+.keep { white-space: nowrap; }
+
+@media (min-width: 60rem) {
+  :root { --text-mark: calc((100vw - 2 * var(--gutter)) / 4.42); }
+}
+@media (max-width: 60rem) {
+  .statement p, .work__item, .work__item:nth-child(even), .scale h2, .scale p { grid-column: 1 / -1; }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 20px; }
+  .mark { white-space: normal; line-height: 0.88; font-size: calc((100vw - 2 * var(--gutter)) / 2.55); }
+  .mark span { display: block; }
+  .statement .wrap { padding-block: var(--section-gap-s); }
+  .work .wrap { row-gap: var(--space-2xl); }
+  .close__name { grid-column: 1 / -1; }
+  .close__year { grid-column: 1 / -1; justify-self: start; }
+}
